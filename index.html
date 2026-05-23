@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Umuthi Herbal Hub | Zimbabwe’s Herbal Wisdom + AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fbf5;
+      color: #1e2a1c;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1600px;
+      margin: auto;
+      padding: 2rem;
+    }
+    .hero {
+      background: linear-gradient(125deg, #0a2f1f 0%, #1f5434 100%);
+      color: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .herb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .herb-card {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem;
+      border: 1px solid #dfe9d8;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .search {
+      margin: 1rem 0 2rem;
+    }
+    .search input {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 50px;
+      border: 1px solid #cad8c1;
+      font-size: 1rem;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      color: #6b7a62;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>🌿 Umuthi Herbal Hub</h1>
+    <p>Zimbabwe Indigenous Herbal Pharmacopoeia + AI Herbal Scholar</p>
+  </div>
+
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Search herbs, ailments, local names...">
+  </div>
+
+  <div class="herb-grid" id="herbGrid"></div>
+
+  <div class="footer">
+    Umuthi Herbal Hub • Indigenous Knowledge • Research Inspired
+  </div>
+</div>
+
+<script>
+const herbs = [
+  {
+    name: "Lippia javanica",
+    local: "Zumbani",
+    ailments: "Colds, cough, malaria",
+    prep: "Leaf tea or steam bath"
+  },
+  {
+    name: "Terminalia sericea",
+    local: "Mususu",
+    ailments: "Diarrhea, cough, TB",
+    prep: "Root bark decoction"
+  },
+  {
+    name: "Cassia abbreviata",
+    local: "Murumanyama",
+    ailments: "Malaria, constipation",
+    prep: "Bark decoction"
+  },
+  {
+    name: "Warburgia salutaris",
+    local: "Muranga",
+    ailments: "Sinusitis, colds",
+    prep: "Bark chewed or decoction"
+  }
+];
+
+const grid = document.getElementById('herbGrid');
+
+function renderHerbs(filter = "") {
+  grid.innerHTML = "";
+  const filtered = herbs.filter(h =>
+    h.name.toLowerCase().includes(filter) ||
+    h.local.toLowerCase().includes(filter) ||
+    h.ailments.toLowerCase().includes(filter)
+  );
+
+  filtered.forEach(herb => {
+    const card = document.createElement('div');
+    card.className = 'herb-card';
+    card.innerHTML = `
+      <h2>${herb.name}</h2>
+      <p><strong>Local name:</strong> ${herb.local}</p>
+      <p><strong>Ailments:</strong> ${herb.ailments}</p>
+      <p><strong>Preparation:</strong> ${herb.prep}</p>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  renderHerbs(e.target.value.toLowerCase());
+});
+
+renderHerbs();
+</script>
+</body>
+</html>
